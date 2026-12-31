@@ -110,11 +110,7 @@ def learn_user(uid):
     """اسم کاربر را یک بار از روبیکا می‌گیرد (اگر نشد، با «ثبت نام» خودش می‌گذارد)."""
     if db("SELECT 1 FROM users WHERE uid=?", uid):
         return
-    name = None
-    d = api("getChat", chat_id=uid)
-    if d:
-        c = d.get("chat") or {}
-        name = (" ".join(x for x in (c.get("first_name"), c.get("last_name")) if x) or "")[:25] or None
+    name = "بازیکن " + uid[-4:]
     db("INSERT OR IGNORE INTO users VALUES(?,?)", uid, name)
 
 def is_owner(uid):
