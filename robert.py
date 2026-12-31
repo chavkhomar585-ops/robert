@@ -62,7 +62,12 @@ def send(chat, text, reply=None):
     d = {"chat_id": chat, "text": text[:4000]}
     if reply:
         d["reply_to_message_id"] = reply
-    api("sendMessage", **d)
+    result = api("sendMessage", **d)
+    if result is None:
+        log.error("ارسال پیام ناموفق بود. chat=%s", chat)
+    else:
+        log.info("پاسخ با موفقیت ارسال شد. chat=%s", chat)
+    return result
 
 TR = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩يكأ", "01234567890123456789یکا")
 
