@@ -587,6 +587,17 @@ def run(chat, msg):
     except Exception:
         log.exception("handle")
 
+
+def github_connection_test():
+    url = "https://chavkhomar585-ops.github.io/robert-game/"
+    try:
+        r = requests.get(url, timeout=20)
+        m = re.search(r"<title>(.*?)</title>", r.text, re.I | re.S)
+        log.info("GITHUB_TEST status=%s title=%s", r.status_code,
+                 m.group(1).strip() if m else "NO_TITLE")
+    except Exception as e:
+        log.warning("GITHUB_TEST ERROR: %r", e)
+
 class Web(BaseHTTPRequestHandler):
     def out(self, body, ctype="text/plain; charset=utf-8"):
         data = body.encode()
@@ -613,6 +624,7 @@ class Web(BaseHTTPRequestHandler):
         pass
 
 def main():
+    threading.Thread(target=github_connection_test, daemon=True).start()
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", int(E("PORT", "8080"))), Web).serve_forever, daemon=True).start()
     threading.Thread(target=game_timer, daemon=True).start()
     threading.Thread(target=watch_loop, daemon=True).start()
